@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>寰海物流 - A4 宣传单</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#e8ecf0; font-family:"Microsoft YaHei","PingFang SC",sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    
+    .page {
+        width:210mm; height:297mm; margin:0 auto 10mm auto; background:#fff;
+        position:relative; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.15);
+        padding:0; page-break-after:always;
+    }
+    .page:last-child { page-break-after:auto; margin-bottom:0; }
+    
+    /* ===== 正面：形象页 ===== */
+    .cover-top {
+        height:42%; background: linear-gradient(135deg, #0a2540 0%, #143d5c 100%);
+        position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; color:#fff; text-align:center; padding:20mm;
+    }
+    .cover-top::after {
+        content:""; position:absolute; bottom:-40px; left:0; width:100%; height:80px;
+        background:#fff; border-radius:50% 50% 0 0 / 100% 100% 0 0;
+    }
+    .cover-logo { font-size:28pt; font-weight:700; letter-spacing:3px; margin-bottom:6px; z-index:2; }
+    .cover-en { font-size:11pt; color:#8cbde0; letter-spacing:2px; margin-bottom:20px; z-index:2; }
+    .cover-line { width:60px; height:3px; background:#c9a961; margin-bottom:20px; z-index:2; }
+    .cover-slogan { font-size:16pt; font-weight:600; color:#fff; z-index:2; margin-bottom:8px; }
+    .cover-slogan-en { font-size:10pt; color:#b0c4de; font-style:italic; z-index:2; }
+    
+    .cover-bottom {
+        height:58%; padding:18mm 20mm 20mm 20mm; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .cover-core { display:flex; justify-content:space-between; gap:4mm; margin-bottom:6mm; }
+    .core-box { flex:1; background:#f5f7fa; border-top:3px solid #c9a961; padding:5mm 4mm; text-align:center; }
+    .core-num { font-size:18pt; font-weight:bold; color:#0a2540; }
+    .core-txt { font-size:9pt; color:#555; margin-top:4px; line-height:1.4; }
+    
+    .cover-feature { display:flex; gap:5mm; margin-top:4mm; }
+    .feat-item { flex:1; display:flex; align-items:flex-start; gap:3mm; }
+    .feat-icon { width:10mm; height:10mm; background:#0a2540; color:#c9a961; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12pt; font-weight:bold; flex-shrink:0; }
+    .feat-text h4 { font-size:10pt; color:#0a2540; margin-bottom:2px; }
+    .feat-text p { font-size:8.5pt; color:#666; line-height:1.4; }
+    
+    .cover-footer {
+        text-align:center; font-size:9pt; color:#999;
+        border-top:1px solid #eee; padding-top:5mm; margin-top:5mm;
+    }
+    
+    /* ===== 背面：详情页 ===== */
+    .back-header {
+        background:#0a2540; color:#fff; padding:10mm 20mm;
+        display:flex; justify-content:space-between; align-items:center;
+    }
+    .back-title { font-size:16pt; font-weight:bold; letter-spacing:2px; }
+    .back-contact { text-align:right; font-size:9pt; color:#c9a961; line-height:1.6; }
+    
+    .back-body { padding:10mm 20mm; }
+    h3.back-h3 {
+        font-size:12pt; color:#0a2540; margin:6mm 0 3mm 0;
+        display:flex; align-items:center; gap:3mm;
+    }
+    .h3-dot { width:8px; height:8px; background:#c9a961; transform:rotate(45deg); flex-shrink:0; }
+    
+    .service-list { display:flex; flex-direction:column; gap:3mm; }
+    .service-row { display:flex; gap:3mm; }
+    .service-card { flex:1; background:#f8f9fa; border-left:3px solid #0a2540; padding:3mm 4mm; }
+    .service-card h4 { font-size:9.5pt; color:#0a2540; margin-bottom:2px; }
+    .service-card p { font-size:8.5pt; color:#555; line-height:1.4; }
+    
+    table.back-table { width:100%; border-collapse:collapse; margin-top:3mm; font-size:9pt; }
+    table.back-table th { background:#0a2540; color:#fff; padding:2.5mm; text-align:left; font-weight:normal; }
+    table.back-table td { border:1px solid #ddd; padding:2.5mm; background:#fafbfc; color:#444; }
+    
+    .adv-list { margin-top:3mm; }
+    .adv-item { display:flex; gap:3mm; margin-bottom:3mm; align-items:flex-start; }
+    .adv-num { width:7mm; height:7mm; background:#c9a961; color:#fff; font-size:8pt; display:flex; align-items:center; justify-content:center; border-radius:2px; flex-shrink:0; margin-top:1px; }
+    .adv-body h4 { font-size:9.5pt; color:#0a2540; }
+    .adv-body p { font-size:8.5pt; color:#555; line-height:1.4; }
+    
+    .back-footer {
+        margin-top:6mm; padding:5mm; background:#f5f7fa; text-align:center;
+        border-top:2px solid #c9a961;
+    }
+    .back-footer .tel { font-size:14pt; color:#c9a961; font-weight:bold; }
+    .back-footer .addr { font-size:9pt; color:#666; margin-top:2px; }
+    .back-footer .final { margin-top:4mm; font-size:11pt; color:#0a2540; font-weight:bold; letter-spacing:1px; }
+    .back-footer .final-en { font-size:9pt; color:#888; font-style:italic; margin-top:2px; }
+</style>
+</head>
+<body>
+
+<!-- 正面 -->
+<div class="page">
+    <div class="cover-top">
+        <div class="cover-logo">寰海物流</div>
+        <div class="cover-en">HUANHAI (HUIZHOU) LOGISTICS CO., LTD.</div>
+        <div class="cover-line"></div>
+        <div class="cover-slogan">让全球贸易畅通无阻</div>
+        <div class="cover-slogan-en">Seamless Global Trade, Your Personalized Logistics Architect.</div>
+    </div>
+    <div class="cover-bottom">
+        <div style="text-align:center; font-size:12pt; color:#0a2540; font-weight:bold; margin-bottom:4mm;">核心服务领域 / Core Services</div>
+        <div class="cover-core">
+            <div class="core-box"><div class="core-num">01</div><div class="core-txt">全程进口<br>物流方案</div></div>
+            <div class="core-box"><div class="core-num">02</div><div class="core-txt">国际海运<br>空运订舱</div></div>
+            <div class="core-box"><div class="core-num">03</div><div class="core-txt">专业报关<br>报检代办</div></div>
+            <div class="core-box"><div class="core-num">04</div><div class="core-txt">特种货物<br>物流专家</div></div>
+            <div class="core-box"><div class="core-num">05</div><div class="core-txt">全球综合<br>运输网络</div></div>
+        </div>
+        
+        <div style="text-align:center; font-size:12pt; color:#0a2540; font-weight:bold; margin:5mm 0 3mm 0;">为什么选择寰海 / Why Huanhai?</div>
+        <div class="cover-feature">
+            <div class="feat-item">
+                <div class="feat-icon">定</div>
+                <div class="feat-text"><h4>深度个性化定制</h4><p>拒绝"一刀切"，每一个方案都贴合您的业务目标。</p></div>
+            </div>
+            <div class="feat-item">
+                <div class="feat-icon">规</div>
+                <div class="feat-text"><h4>全品类合规操作</h4><p>化工品与危化品粉末运输的 100% 合规专家。</p></div>
+            </div>
+        </div>
+        <div class="cover-feature" style="margin-top:3mm;">
+            <div class="feat-item">
+                <div class="feat-icon">链</div>
+                <div class="feat-text"><h4>全域无缝衔接</h4><p>从国内拖车到目的国派送，全程可控一张网。</p></div>
+            </div>
+            <div class="feat-item">
+                <div class="feat-icon">伴</div>
+                <div class="feat-text"><h4>伙伴式协作</h4><p>以透明沟通和主动解决问题，助力您稳健前行。</p></div>
+            </div>
+        </div>
+        
+        <div class="cover-footer">
+            立足粤港澳大湾区 · 辐射全球 · 您的全程物流定制专家<br>
+            189-3323-9905 | geralt@wlb.cab
+        </div>
+    </div>
+</div>
+
+<!-- 背面 -->
+<div class="page">
+    <div class="back-header">
+        <div class="back-title">寰海（惠州）物流有限公司</div>
+        <div class="back-contact">
+            业务垂询<br>
+            <span style="font-size:12pt; font-weight:bold;">189-3323-9905</span><br>
+            geralt@wlb.cab
+        </div>
+    </div>
+    <div class="back-body">
+        <h3 class="back-h3"><div class="h3-dot"></div>关于寰海 / About Huanhai</h3>
+        <p style="font-size:9pt; color:#444; line-height:1.6; margin-bottom:3mm;">
+            寰海（惠州）物流有限公司，是一家立足粤港澳大湾区、辐射全球的国际综合物流服务商。我们致力于为客户提供涵盖<strong>国内运输、国际海运/空运订舱、进出口报关报检、到港清关、目的国境内派送</strong>等全链路、高合规的个性化物流解决方案。无论货物身处何地，寰海都能确保货物<strong style="color:#0a2540;">安全、合规、高效</strong>地抵达目的地。
+        </p>
+        <p style="font-size:9pt; color:#0a2540; font-weight:bold; margin-bottom:2mm;">我们尤其擅长处理：</p>
+        <div style="display:flex; gap:4mm; font-size:8.5pt; color:#555; margin-bottom:2mm;">
+            <div style="flex:1; background:#f5f7fa; padding:3mm; border-radius:2mm;">• <strong>复杂货物品类</strong>：化工品、危险化学品粉末等特种货物操作专家。</div>
+            <div style="flex:1; background:#f5f7fa; padding:3mm; border-radius:2mm;">• <strong>全类型贸易条款</strong>：无缝衔接 FOB、CIF、DDP、DDU 及门到门服务。</div>
+            <div style="flex:1; background:#f5f7fa; padding:3mm; border-radius:2mm;">• <strong>全方位进口专长</strong>：世界各国进口至中国，一站式无忧解决方案。</div>
+        </div>
+
+        <h3 class="back-h3"><div class="h3-dot"></div>核心业务详解 / Core Services</h3>
+        <div class="service-list">
+            <div class="service-row">
+                <div class="service-card"><h4>1. 全程进口物流方案</h4><p>从海外工厂到国内仓库的每一个节点：海外拖车、出口报关、国际运输、中国清关、国内派送。</p></div>
+                <div class="service-card"><h4>2. 国际海运与空运订舱</h4><p>富有竞争力的海运（整柜/拼箱）和空运订舱，优化最佳运输路线与舱位安排。</p></div>
+            </div>
+            <div class="service-row">
+                <div class="service-card"><h4>3. 专业报关报检与资质代办</h4><p>经验丰富的关务团队，快速合规通关，高效代办企业进出口资质。</p></div>
+                <div class="service-card"><h4>4. 特种货物物流专家</h4><p>针对危化品粉末等特殊货类，提供专业包装指导、危险品申报及特种柜订舱。</p></div>
+            </div>
+        </div>
+
+        <h3 class="back-h3"><div class="h3-dot"></div>全球综合运输网络 / Global Network</h3>
+        <table class="back-table">
+            <tr><th style="width:22%">服务板块</th><th>具体内容</th></tr>
+            <tr><td><strong>国内段运输</strong></td><td>国内拖车、汽车运输服务，实现港口、工厂与仓库间的无缝衔接。</td></tr>
+            <tr><td><strong>目的国物流</strong></td><td>在全球主要贸易国家，提供进口后的境内拖车、卡车派送等物流业务。</td></tr>
+            <tr><td><strong>国际快递</strong></td><td>代理国际快递运输，满足您对时效与灵活性的高要求。</td></tr>
+        </table>
+
+        <h3 class="back-h3"><div class="h3-dot"></div>核心优势 / Advantages</h3>
+        <div class="adv-list">
+            <div class="adv-item"><div class="adv-num">1</div><div class="adv-body"><h4>深度个性化定制</h4><p>专家团队深度剖析需求，提供全面而个性化的物流规划，每一个细节贴合您的业务目标。</p></div></div>
+            <div class="adv-item"><div class="adv-num">2</div><div class="adv-body"><h4>全品类合规操作</h4><p>具备完善资质与丰富实操经验，确保全流程 100% 合规申报与运输，彻底消除后顾之忧。</p></div></div>
+            <div class="adv-item"><div class="adv-num">3</div><div class="adv-body"><h4>全域无缝衔接</h4><p>不是简单的分段代理，而是一张环环相扣、全程可控的全球化物流网络。</p></div></div>
+            <div class="adv-item"><div class="adv-num">4</div><div class="adv-body"><h4>以协作为核心</h4><p>视自己为客户供应链的一部分，以"伙伴式"协作关系，助力您稳健前行。</p></div></div>
+        </div>
+
+        <div class="back-footer">
+            <div class="tel">📞 189-3323-9905 &nbsp;&nbsp; ✉️ geralt@wlb.cab</div>
+            <div class="addr">📍 广东省惠州市博罗县园洲镇上南村兴园四路</div>
+            <div class="final">寰海物流 —— 包罗万象，物达全球。</div>
+            <div class="final-en">Huanhai Logistics - Where Complexity Meets Compliance and Efficiency.</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
